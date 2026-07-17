@@ -1,0 +1,7 @@
+frappe
+erpnext
+lxml>=4.9.0
+cryptography>=41.0.0
+qrcode[pil]>=7.4.0
+requests>=2.31.0
+python-dateutil>=2.8.2

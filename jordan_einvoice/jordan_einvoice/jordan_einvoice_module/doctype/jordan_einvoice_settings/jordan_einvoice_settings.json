@@ -1,0 +1,249 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "Jordan eInvoice Settings",
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "document_type": "System Settings",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "environment_section",
+  "environment",
+  "api_endpoint",
+  "sandbox_api_endpoint",
+  "column_break_env",
+  "client_id",
+  "client_secret",
+  "vat_number",
+  "credentials_section",
+  "certificate",
+  "private_key",
+  "column_break_cert",
+  "certificate_password",
+  "certificate_expiry",
+  "company_section",
+  "company",
+  "company_name_arabic",
+  "column_break_company",
+  "company_address",
+  "company_city",
+  "company_country",
+  "submission_section",
+  "auto_submit_on_invoice_submit",
+  "submit_simplified_invoice",
+  "column_break_sub",
+  "retry_failed_submissions",
+  "max_retry_attempts",
+  "notification_section",
+  "notify_on_success",
+  "notify_on_failure",
+  "column_break_notify",
+  "notification_email"
+ ],
+ "fields": [
+  {
+   "fieldname": "environment_section",
+   "fieldtype": "Section Break",
+   "label": "Environment & Endpoints"
+  },
+  {
+   "default": "Sandbox",
+   "fieldname": "environment",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Environment",
+   "options": "Sandbox\nProduction",
+   "reqd": 1
+  },
+  {
+   "fieldname": "api_endpoint",
+   "fieldtype": "Data",
+   "label": "Production API Endpoint",
+   "default": "https://efatura.istd.gov.jo/api/v1"
+  },
+  {
+   "fieldname": "sandbox_api_endpoint",
+   "fieldtype": "Data",
+   "label": "Sandbox API Endpoint",
+   "default": "https://sandbox.efatura.istd.gov.jo/api/v1"
+  },
+  {
+   "fieldname": "column_break_env",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "client_id",
+   "fieldtype": "Data",
+   "label": "Client ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "client_secret",
+   "fieldtype": "Password",
+   "label": "Client Secret",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vat_number",
+   "fieldtype": "Data",
+   "label": "Taxpayer VAT/TRN Number",
+   "reqd": 1,
+   "description": "Jordan Income & Sales Tax Department registration number"
+  },
+  {
+   "fieldname": "credentials_section",
+   "fieldtype": "Section Break",
+   "label": "Digital Signing Certificate"
+  },
+  {
+   "fieldname": "certificate",
+   "fieldtype": "Long Text",
+   "label": "X.509 Certificate (PEM)",
+   "description": "ISTD-issued signing certificate in PEM format"
+  },
+  {
+   "fieldname": "private_key",
+   "fieldtype": "Password",
+   "label": "Private Key (PEM)"
+  },
+  {
+   "fieldname": "column_break_cert",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "certificate_password",
+   "fieldtype": "Password",
+   "label": "Certificate Password (if encrypted)"
+  },
+  {
+   "fieldname": "certificate_expiry",
+   "fieldtype": "Date",
+   "label": "Certificate Expiry Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company_section",
+   "fieldtype": "Section Break",
+   "label": "Company Information"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company_name_arabic",
+   "fieldtype": "Data",
+   "label": "Company Name (Arabic)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_company",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company_address",
+   "fieldtype": "Link",
+   "label": "Company Address",
+   "options": "Address"
+  },
+  {
+   "fieldname": "company_city",
+   "fieldtype": "Data",
+   "label": "City (Arabic)"
+  },
+  {
+   "fieldname": "company_country",
+   "fieldtype": "Data",
+   "label": "Country Code",
+   "default": "JO"
+  },
+  {
+   "fieldname": "submission_section",
+   "fieldtype": "Section Break",
+   "label": "Submission Settings"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_submit_on_invoice_submit",
+   "fieldtype": "Check",
+   "label": "Auto Submit eInvoice on Sales Invoice Submit"
+  },
+  {
+   "default": "1",
+   "fieldname": "submit_simplified_invoice",
+   "fieldtype": "Check",
+   "label": "Submit Simplified Invoices (B2C)"
+  },
+  {
+   "fieldname": "column_break_sub",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "retry_failed_submissions",
+   "fieldtype": "Check",
+   "label": "Retry Failed Submissions"
+  },
+  {
+   "default": "3",
+   "fieldname": "max_retry_attempts",
+   "fieldtype": "Int",
+   "label": "Max Retry Attempts"
+  },
+  {
+   "fieldname": "notification_section",
+   "fieldtype": "Section Break",
+   "label": "Notifications"
+  },
+  {
+   "default": "1",
+   "fieldname": "notify_on_success",
+   "fieldtype": "Check",
+   "label": "Notify on Successful Submission"
+  },
+  {
+   "default": "1",
+   "fieldname": "notify_on_failure",
+   "fieldtype": "Check",
+   "label": "Notify on Failed Submission"
+  },
+  {
+   "fieldname": "column_break_notify",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notification_email",
+   "fieldtype": "Data",
+   "label": "Notification Email",
+   "options": "Email"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Jordan eFatoora",
+ "name": "Jordan eInvoice Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 0,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

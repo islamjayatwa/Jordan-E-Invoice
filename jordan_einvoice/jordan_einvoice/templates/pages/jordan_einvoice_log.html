@@ -1,0 +1,38 @@
+{# Jordan eFatoora — eInvoice Log web page (for portal users if needed) #}
+{% extends "templates/web.html" %}
+
+{% block title %}Jordan eInvoice Log — {{ doc.name }}{% endblock %}
+
+{% block page_content %}
+<div class="container my-5">
+  <h2>Jordan eInvoice Log: {{ doc.name }}</h2>
+  <hr/>
+  <dl class="row">
+    <dt class="col-sm-3">Invoice</dt>
+    <dd class="col-sm-9">{{ doc.reference_name }}</dd>
+
+    <dt class="col-sm-3">UUID</dt>
+    <dd class="col-sm-9"><code>{{ doc.uuid }}</code></dd>
+
+    <dt class="col-sm-3">IRN</dt>
+    <dd class="col-sm-9">{{ doc.irn or "—" }}</dd>
+
+    <dt class="col-sm-3">Status</dt>
+    <dd class="col-sm-9">
+      <span class="badge badge-{{ 'success' if doc.status == 'Submitted' else 'danger' if doc.status in ('Failed','Rejected') else 'warning' }}">
+        {{ doc.status }}
+      </span>
+    </dd>
+
+    <dt class="col-sm-3">Submission Date</dt>
+    <dd class="col-sm-9">{{ doc.submission_date or "—" }}</dd>
+
+    {% if doc.qr_code_image %}
+    <dt class="col-sm-3">QR Code</dt>
+    <dd class="col-sm-9">
+      <img src="{{ doc.qr_code_image }}" alt="Invoice QR Code" class="jordan-einvoice-qr"/>
+    </dd>
+    {% endif %}
+  </dl>
+</div>
+{% endblock %}
