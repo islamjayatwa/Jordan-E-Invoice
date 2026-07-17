@@ -1,0 +1,22 @@
+/* Jordan eFatoora — custom styles */
+
+.jordan-einvoice-qr {
+  max-width: 150px;
+  max-height: 150px;
+}
+
+.jordan-einvoice-status-submitted {
+  color: #28a745;
+  font-weight: 600;
+}
+
+.jordan-einvoice-status-rejected,
+.jordan-einvoice-status-failed {
+  color: #dc3545;
+  font-weight: 600;
+}
+
+.jordan-einvoice-status-pending {
+  color: #fd7e14;
+  font-weight: 600;
+}

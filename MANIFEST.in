@@ -1,0 +1,2 @@
+include requirements.txt
+recursive-include jordan_einvoice *.json *.js *.css *.html *.py *.txt *.md
