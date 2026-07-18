@@ -3,10 +3,13 @@ from setuptools import setup, find_packages
 with open("requirements.txt") as f:
     install_requires = f.read().strip().split("\n")
 
-# get version from __version__ variable in jordan_einvoice/__init__.py
-from frappe.utils.install import get_attr_from_module
-
-version = get_attr_from_module("jordan_einvoice", "__version__")
+# Read version directly from __init__.py — no frappe import needed at build time
+version = "1.0.0"
+with open("jordan_einvoice/__init__.py") as f:
+    for line in f:
+        if line.startswith("__version__"):
+            version = line.split("=")[1].strip().strip('"').strip("'")
+            break
 
 setup(
     name="jordan_einvoice",
