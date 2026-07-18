@@ -1,0 +1,169 @@
+:~/frappe-bench$ bench get-app jordan_einvoice https://github.com/islamjayatwa/Jordan-E-Invoice --branch app-root
+bench --site erp-aacorp-trn.online install-app jordan_einvoice
+A directory for the application 'Jordan-E-Invoice' already exists. Do you want to continue and overwrite it? [y/N]: y
+INFO: App moved from apps/Jordan-E-Invoice to archived/apps/Jordan-E-Invoice-2026-07-18_1
+Getting Jordan-E-Invoice
+$ git clone https://github.com/islamjayatwa/Jordan-E-Invoice --branch app-root --depth 1 --origin upstream
+Cloning into 'Jordan-E-Invoice'...
+remote: Enumerating objects: 58, done.
+remote: Counting objects: 100% (58/58), done.
+remote: Compressing objects: 100% (52/52), done.
+remote: Total 58 (delta 1), reused 58 (delta 1), pack-reused 0 (from 0)
+Receiving objects: 100% (58/58), 54.20 KiB | 940.00 KiB/s, done.
+Resolving deltas: 100% (1/1), done.
+Ignoring dependencies of https://github.com/islamjayatwa/Jordan-E-Invoice. To install dependencies use --resolve-deps
+Installing jordan_einvoice
+$ /home/frappe/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/frappe/frappe-bench/apps/jordan_einvoice
+  error: subprocess-exited-with-error
+
+  × Getting requirements to build editable did not run successfully.
+  │ exit code: 1
+  ╰─> [19 lines of output]
+      Traceback (most recent call last):
+        File "/home/frappe/frappe-bench/env/lib/python3.10/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 389, in <module>
+          main()
+        File "/home/frappe/frappe-bench/env/lib/python3.10/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+        File "/home/frappe/frappe-bench/env/lib/python3.10/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 157, in get_requires_for_build_editable
+          return hook(config_settings)
+        File "/tmp/pip-build-env-075d_4ix/overlay/lib/python3.10/site-packages/setuptools/build_meta.py", line 481, in get_requires_for_build_editable
+          return self.get_requires_for_build_wheel(config_settings)
+        File "/tmp/pip-build-env-075d_4ix/overlay/lib/python3.10/site-packages/setuptools/build_meta.py", line 333, in get_requires_for_build_wheel
+          return self._get_build_requires(config_settings, requirements=[])
+        File "/tmp/pip-build-env-075d_4ix/overlay/lib/python3.10/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
+          self.run_setup()
+        File "/tmp/pip-build-env-075d_4ix/overlay/lib/python3.10/site-packages/setuptools/build_meta.py", line 520, in run_setup
+          super().run_setup(setup_script=setup_script)
+        File "/tmp/pip-build-env-075d_4ix/overlay/lib/python3.10/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())
+        File "<string>", line 7, in <module>
+      ModuleNotFoundError: No module named 'frappe'
+      [end of output]
+
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+
+[notice] A new release of pip is available: 25.3 -> 26.1.2
+[notice] To update, run: /home/frappe/frappe-bench/env/bin/python -m pip install --upgrade pip
+ERROR: Failed to build 'file:///home/frappe/frappe-bench/apps/jordan_einvoice' when getting requirements to build editable
+ERROR: /home/frappe/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/frappe/frappe-bench/apps/jordan_einvoice
+subprocess.CalledProcessError: Command '/home/frappe/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/frappe/frappe-bench/apps/jordan_einvoice ' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/bench", line 8, in <module>
+    sys.exit(cli())
+  File "/usr/local/lib/python3.10/dist-packages/bench/cli.py", line 132, in cli
+    bench_command()
+  File "/usr/local/lib/python3.10/dist-packages/bench/commands/make.py", line 181, in get_app
+    get_app(
+  File "/usr/local/lib/python3.10/dist-packages/bench/app.py", line 778, in get_app
+    app.install(verbose=verbose, skip_assets=skip_assets, restart_bench=restart_bench)
+  File "/usr/local/lib/python3.10/dist-packages/bench/utils/render.py", line 126, in wrapper_fn
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/bench/app.py", line 253, in install
+    install_app(
+  File "/usr/local/lib/python3.10/dist-packages/bench/app.py", line 912, in install_app
+    bench.run(
+  File "/usr/local/lib/python3.10/dist-packages/bench/bench.py", line 48, in run
+    return exec_cmd(cmd, cwd=cwd or self.cwd, _raise=_raise)
+  File "/usr/local/lib/python3.10/dist-packages/bench/utils/__init__.py", line 181, in exec_cmd
+    raise CommandFailedError(cmd) from subprocess.CalledProcessError(return_code, cmd)
+bench.exceptions.CommandFailedError: /home/frappe/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/frappe/frappe-bench/apps/jordan_einvoice
+
+INFO: A newer version of bench is available: 5.23.0 → 5.31.0
+Could not find app "jordan_einvoice":
+No module named 'jordan_einvoice'
+An error occurred while installing jordan_einvoice: No module named 'jordan_einvoice'
+Traceback with variables (most recent call last):
+  File "apps/frappe/frappe/commands/site.py", line 486, in install_app
+    _install_app(app, verbose=context.verbose, force=force)
+      context = {'sites': ['erp-aacorp-trn.online'], 'force': False, 'verbose': False, 'profile': False}
+      apps = ('jordan_einvoice',)
+      force = False
+      _install_app = <function install_app at 0x7f68755345e0>
+      filelock = <function filelock at 0x7f6876536d40>
+      exit_code = 0
+      site = 'erp-aacorp-trn.online'
+      app = 'jordan_einvoice'
+      err = ModuleNotFoundError("No module named 'jordan_einvoice'")
+  File "apps/frappe/frappe/installer.py", line 281, in install_app
+    app_hooks = frappe.get_hooks(app_name=name)
+      name = 'jordan_einvoice'
+      verbose = False
+      set_as_patched = True
+      force = False
+      sync_jobs = <function sync_jobs at 0x7f687498add0>
+      sync_for = <function sync_for at 0x7f687498b910>
+      sync_customizations = <function sync_customizations at 0x7f687656ecb0>
+      sync_fixtures = <function sync_fixtures at 0x7f687498bb50>
+  File "apps/frappe/frappe/__init__.py", line 1616, in get_hooks
+    hooks = _dict(_load_app_hooks(app_name))
+      hook = None
+      default = '_KEEP_DEFAULT_LIST'
+      app_name = 'jordan_einvoice'
+  File "apps/frappe/frappe/utils/caching.py", line 59, in wrapper
+    return_val = func(*args, **kwargs)
+      args = ('jordan_einvoice',)
+      kwargs = {}
+      args_key = ********
+      func = <function _load_app_hooks at 0x7f68772716c0>
+  File "apps/frappe/frappe/__init__.py", line 1588, in _load_app_hooks
+    app_hooks = get_module(f"{app}.hooks")
+      app_name = 'jordan_einvoice'
+      hooks = {}
+      apps = ['jordan_einvoice']
+      app = 'jordan_einvoice'
+      types = <module 'types' from '/usr/lib/python3.10/types.py'>
+  File "apps/frappe/frappe/__init__.py", line 1454, in get_module
+    return importlib.import_module(modulename)
+      modulename = 'jordan_einvoice.hooks'
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+      name = 'jordan_einvoice.hooks'
+      package = None
+      level = 0
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+      name = 'jordan_einvoice.hooks'
+      package = None
+      level = 0
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+      name = 'jordan_einvoice.hooks'
+      import_ = <function _gcd_import at 0x7f6878b0b400>
+      module = <exception while printing> Traceback (most recent call last):
+          File "env/lib/python3.10/site-packages/traceback_with_variables/core.py", line 222, in _to_cropped_str
+            raw = print_(obj)
+          File "apps/frappe/frappe/utils/__init__.py", line 371, in dict_printer
+            if key in v:
+        TypeError: argument of type 'object' is not iterable
+
+  File "<frozen importlib._bootstrap>", line 992, in _find_and_load_unlocked
+      name = 'jordan_einvoice.hooks'
+      import_ = <function _gcd_import at 0x7f6878b0b400>
+      path = None
+      parent = 'jordan_einvoice'
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+      f = <function _gcd_import at 0x7f6878b0b400>
+      args = ('jordan_einvoice',)
+      kwds = {}
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+      name = 'jordan_einvoice'
+      package = None
+      level = 0
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+      name = 'jordan_einvoice'
+      import_ = <function _gcd_import at 0x7f6878b0b400>
+      module = <exception while printing> Traceback (most recent call last):
+          File "env/lib/python3.10/site-packages/traceback_with_variables/core.py", line 222, in _to_cropped_str
+            raw = print_(obj)
+          File "apps/frappe/frappe/utils/__init__.py", line 371, in dict_printer
+            if key in v:
+        TypeError: argument of type 'object' is not iterable
+
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+      name = 'jordan_einvoice'
+      import_ = <function _gcd_import at 0x7f6878b0b400>
+      path = None
+      parent = ''
+      spec = None
+builtins.ModuleNotFoundError: No module named 'jordan_einvoice'
