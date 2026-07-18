@@ -1,0 +1,134 @@
+ bench get-app jordan_einvoice https://github.com/islamjayatwa/Jordan-E-Invoice
+bench --site erp-aacorp-trn.online install-app jordan_einvoice
+Getting Jordan-E-Invoice
+$ git clone https://github.com/islamjayatwa/Jordan-E-Invoice  --depth 1 --origin upstream
+Cloning into 'Jordan-E-Invoice'...
+remote: Enumerating objects: 200, done.
+remote: Counting objects: 100% (200/200), done.
+remote: Compressing objects: 100% (168/168), done.
+remote: Total 200 (delta 18), reused 200 (delta 18), pack-reused 0 (from 0)
+Receiving objects: 100% (200/200), 179.72 KiB | 1.47 MiB/s, done.
+Resolving deltas: 100% (18/18), done.
+ERROR: [Errno 2] No such file or directory: '/home/frappe/frappe-bench/apps/Jordan-E-Invoice/setup.py'
+Traceback (most recent call last):
+  File "/usr/local/bin/bench", line 8, in <module>
+    sys.exit(cli())
+  File "/usr/local/lib/python3.10/dist-packages/bench/cli.py", line 132, in cli
+    bench_command()
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1128, in __call__
+    return self.main(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1053, in main
+    rv = self.invoke(ctx)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1659, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1395, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 754, in invoke
+    return __callback(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/bench/commands/make.py", line 181, in get_app
+    get_app(
+  File "/usr/local/lib/python3.10/dist-packages/bench/app.py", line 778, in get_app
+    app.install(verbose=verbose, skip_assets=skip_assets, restart_bench=restart_bench)
+  File "/usr/local/lib/python3.10/dist-packages/bench/utils/render.py", line 126, in wrapper_fn
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/bench/app.py", line 246, in install
+    app_name = get_app_name(self.bench.name, self.app_name)
+  File "/usr/local/lib/python3.10/dist-packages/bench/utils/app.py", line 249, in get_app_name
+    with open(setup_py_path, "rb") as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/home/frappe/frappe-bench/apps/Jordan-E-Invoice/setup.py'
+INFO: A newer version of bench is available: 5.23.0 → 5.31.0
+Could not find app "jordan_einvoice":
+No module named 'jordan_einvoice'
+An error occurred while installing jordan_einvoice: No module named 'jordan_einvoice'
+Traceback with variables (most recent call last):
+  File "apps/frappe/frappe/commands/site.py", line 486, in install_app
+    _install_app(app, verbose=context.verbose, force=force)
+      context = {'sites': ['erp-aacorp-trn.online'], 'force': False, 'verbose': False, 'profile': False}
+      apps = ('jordan_einvoice',)
+      force = False
+      _install_app = <function install_app at 0x7f1e55b2c5e0>
+      filelock = <function filelock at 0x7f1e56bd2d40>
+      exit_code = 0
+      site = 'erp-aacorp-trn.online'
+      app = 'jordan_einvoice'
+      err = ModuleNotFoundError("No module named 'jordan_einvoice'")
+  File "apps/frappe/frappe/installer.py", line 281, in install_app
+    app_hooks = frappe.get_hooks(app_name=name)
+      name = 'jordan_einvoice'
+      verbose = False
+      set_as_patched = True
+      force = False
+      sync_jobs = <function sync_jobs at 0x7f1e54fc2dd0>
+      sync_for = <function sync_for at 0x7f1e54fc3910>
+      sync_customizations = <function sync_customizations at 0x7f1e56c0acb0>
+      sync_fixtures = <function sync_fixtures at 0x7f1e54fc3b50>
+  File "apps/frappe/frappe/__init__.py", line 1616, in get_hooks
+    hooks = _dict(_load_app_hooks(app_name))
+      hook = None
+      default = '_KEEP_DEFAULT_LIST'
+      app_name = 'jordan_einvoice'
+  File "apps/frappe/frappe/utils/caching.py", line 59, in wrapper
+    return_val = func(*args, **kwargs)
+      args = ('jordan_einvoice',)
+      kwargs = {}
+      args_key = ********
+      func = <function _load_app_hooks at 0x7f1e578756c0>
+  File "apps/frappe/frappe/__init__.py", line 1588, in _load_app_hooks
+    app_hooks = get_module(f"{app}.hooks")
+      app_name = 'jordan_einvoice'
+      hooks = {}
+      apps = ['jordan_einvoice']
+      app = 'jordan_einvoice'
+      types = <module 'types' from '/usr/lib/python3.10/types.py'>
+  File "apps/frappe/frappe/__init__.py", line 1454, in get_module
+    return importlib.import_module(modulename)
+      modulename = 'jordan_einvoice.hooks'
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+      name = 'jordan_einvoice.hooks'
+      package = None
+      level = 0
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+      name = 'jordan_einvoice.hooks'
+      package = None
+      level = 0
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+      name = 'jordan_einvoice.hooks'
+      import_ = <function _gcd_import at 0x7f1e5911b400>
+      module = <exception while printing> Traceback (most recent call last):
+          File "env/lib/python3.10/site-packages/traceback_with_variables/core.py", line 222, in _to_cropped_str
+            raw = print_(obj)
+          File "apps/frappe/frappe/utils/__init__.py", line 371, in dict_printer
+            if key in v:
+        TypeError: argument of type 'object' is not iterable
+
+  File "<frozen importlib._bootstrap>", line 992, in _find_and_load_unlocked
+      name = 'jordan_einvoice.hooks'
+      import_ = <function _gcd_import at 0x7f1e5911b400>
+      path = None
+      parent = 'jordan_einvoice'
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+      f = <function _gcd_import at 0x7f1e5911b400>
+      args = ('jordan_einvoice',)
+      kwds = {}
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+      name = 'jordan_einvoice'
+      package = None
+      level = 0
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+      name = 'jordan_einvoice'
+      import_ = <function _gcd_import at 0x7f1e5911b400>
+      module = <exception while printing> Traceback (most recent call last):
+          File "env/lib/python3.10/site-packages/traceback_with_variables/core.py", line 222, in _to_cropped_str
+            raw = print_(obj)
+          File "apps/frappe/frappe/utils/__init__.py", line 371, in dict_printer
+            if key in v:
+        TypeError: argument of type 'object' is not iterable
+
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+      name = 'jordan_einvoice'
+      import_ = <function _gcd_import at 0x7f1e5911b400>
+      path = None
+      parent = ''
+      spec = None
+builtins.ModuleNotFoundError: No module named 'jordan_einvoice'
