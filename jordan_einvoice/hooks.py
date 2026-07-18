@@ -53,6 +53,10 @@ fixtures = [
         "dt": "Property Setter",
         "filters": [["module", "=", "Jordan eFatoora"]],
     },
+    {
+        "dt": "Workspace",
+        "filters": [["module", "=", "Jordan eFatoora"]],
+    },
 ]
 
 # Permissions

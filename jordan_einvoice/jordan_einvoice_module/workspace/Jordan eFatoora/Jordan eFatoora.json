@@ -1,0 +1,59 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"shortcut-settings\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Jordan eInvoice Settings\",\"col\":4}},{\"id\":\"shortcut-log\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Jordan eInvoice Log\",\"col\":4}},{\"id\":\"shortcut-request\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Jordan eInvoice Request\",\"col\":4}}]",
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "is_hidden": 0,
+ "label": "Jordan eFatoora",
+ "module": "Jordan eFatoora",
+ "name": "Jordan eFatoora",
+ "onboarding": "",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 99.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "format": "",
+   "icon": "setting",
+   "idx": 1,
+   "label": "Jordan eInvoice Settings",
+   "link_to": "Jordan eInvoice Settings",
+   "name": "shortcut-settings",
+   "restrict_to_domain": "",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "format": "",
+   "icon": "list",
+   "idx": 2,
+   "label": "Jordan eInvoice Log",
+   "link_to": "Jordan eInvoice Log",
+   "name": "shortcut-log",
+   "restrict_to_domain": "",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "format": "",
+   "icon": "activity",
+   "idx": 3,
+   "label": "Jordan eInvoice Request",
+   "link_to": "Jordan eInvoice Request",
+   "name": "shortcut-request",
+   "restrict_to_domain": "",
+   "stats_filter": "",
+   "type": "DocType"
+  }
+ ],
+ "title": "Jordan eFatoora"
+}
