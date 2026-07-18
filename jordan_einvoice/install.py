@@ -11,6 +11,8 @@ def after_install():
     create_custom_fields()
     create_property_setters()
     create_default_settings()
+    create_module_def()
+    create_workspace()
     frappe.db.commit()
     frappe.msgprint(
         _("Jordan eFatoora app installed successfully. Please configure your ISTD credentials in Jordan eInvoice Settings."),
@@ -200,6 +202,60 @@ def create_default_settings():
     if not frappe.db.exists("Jordan eInvoice Settings", "Jordan eInvoice Settings"):
         doc = frappe.new_doc("Jordan eInvoice Settings")
         doc.insert(ignore_permissions=True)
+
+
+def create_module_def():
+    """Ensure the Module Def record exists for Jordan eFatoora."""
+    if not frappe.db.exists("Module Def", "Jordan eFatoora"):
+        frappe.get_doc({
+            "doctype": "Module Def",
+            "module_name": "Jordan eFatoora",
+            "app_name": "jordan_einvoice",
+        }).insert(ignore_permissions=True)
+
+
+def create_workspace():
+    """Create the Jordan eFatoora workspace for the v15 sidebar."""
+    if frappe.db.exists("Workspace", "Jordan eFatoora"):
+        return
+
+    ws = frappe.get_doc({
+        "doctype": "Workspace",
+        "name": "Jordan eFatoora",
+        "label": "Jordan eFatoora",
+        "title": "Jordan eFatoora",
+        "module": "Jordan eFatoora",
+        "public": 1,
+        "is_hidden": 0,
+        "hide_custom": 0,
+        "for_user": "",
+        "parent_page": "",
+        "sequence_id": 99,
+        "shortcuts": [
+            {
+                "type": "DocType",
+                "label": "Jordan eInvoice Settings",
+                "link_to": "Jordan eInvoice Settings",
+                "color": "Blue",
+                "idx": 1,
+            },
+            {
+                "type": "DocType",
+                "label": "Jordan eInvoice Log",
+                "link_to": "Jordan eInvoice Log",
+                "color": "Green",
+                "idx": 2,
+            },
+            {
+                "type": "DocType",
+                "label": "Jordan eInvoice Request",
+                "link_to": "Jordan eInvoice Request",
+                "color": "Orange",
+                "idx": 3,
+            },
+        ],
+    })
+    ws.insert(ignore_permissions=True)
 
 
 def remove_custom_fields():
